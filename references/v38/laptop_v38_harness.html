@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>v38 laptop scene · proto art harness (not the game client)</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+</head><body><canvas id="c"></canvas>
+<script src="laptop_v38_embed.js"></script>
+<script>
+// Art harness only. spd from ?spd= (stands in for server rpm). t = now/1000; never t += dt*spd.
+const c = document.getElementById('c'), g = c.getContext('2d');
+let spd = Number(new URLSearchParams(location.search).get('spd') ?? 0.7);
+let frozen = null;
+function size() { const dpr = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight;
+  const W = Math.round(w * dpr), H = Math.round(h * dpr); if (c.width !== W) c.width = W; if (c.height !== H) c.height = H; return { dpr, w, h }; }
+window.paint = (t, s) => { const { dpr, w, h } = size(); ART_V38.draw(g, 'laptop_starter', t, s, w, h, dpr); };
+window.freeze = (t, s) => { frozen = [t, s]; paint(t, s); };
+function tick(now) { if (!frozen) paint(now / 1000, spd); requestAnimationFrame(tick); }
+requestAnimationFrame(tick);
+</script></body></html>

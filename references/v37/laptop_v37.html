@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rig sample v37 · starter laptop · isometric clean</title>
+<style>
+  body{margin:0;background:#eef0f4;font-family:system-ui,sans-serif;display:flex;justify-content:center;padding:16px}
+  .tile{background:#fff;border-radius:18px;box-shadow:0 2px 0 #dfe2e8,0 10px 24px rgba(30,40,70,.08);overflow:hidden}
+  canvas{display:block;width:360px;height:440px}
+</style></head>
+<body>
+<div class="tile"><canvas id="lap"></canvas></div>
+<script>
+'use strict';
+/* v37: original drawing. Same isometric clean language as v36 (palette, iso projection, header/footer UI).
+   Fictional laptop "Driftbook M14". No real brands, no real software on screen, no hashrate in the image. */
+const W = 360, H = 440, T = 4, TAU = Math.PI * 2;
+const CO = Math.cos(Math.PI / 6), SI = 0.5;
+const P = {
+  top:'#f6f7f9', left:'#e7e9ed', right:'#d3d7de', edge:'#bcc1ca',
+  line:'#d8dbe1', deep:'#c2c7cf', dark:'#9aa0ab',
+  o1:'#f9b233', o2:'#f39200', o3:'#d97800', glow:'#ff9a1f', ink:'#2b2f38', mute:'#8a909c', green:'#2fbf71'
+};
+let S = 9.6, OX = 166, OY = 214;
+const iso = (x, y, z) => [OX + (x - y) * CO * S, OY + (x + y) * SI * S - z * S];
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+function poly(g, pts, fill, stroke, lw = 1) {
+  g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+  if (fill) { g.fillStyle = fill; g.fill(); }
+  if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke(); }
+}
+function box(g, x, y, z, w, d, h, c = {}) {
+  const t = c.top || P.top, l = c.left || P.left, r = c.right || P.right, e = c.edge === undefined ? P.edge : c.edge;
+  poly(g, [iso(x + w, y, z), iso(x + w, y + d, z), iso(x + w, y + d, z + h), iso(x + w, y, z + h)], r, e, .8);
+  poly(g, [iso(x, y + d, z), iso(x + w, y + d, z), iso(x + w, y + d, z + h), iso(x, y + d, z + h)], l, e, .8);
+  poly(g, [iso(x, y, z + h), iso(x + w, y, z + h), iso(x + w, y + d, z + h), iso(x, y + d, z + h)], t, e, .8);
+}
+// affine draw in a parallelogram: local (u,v) in [0..Lw]x[0..Lh], p00 = origin, p10 = +u end, p01 = +v end
+function quadDo(g, p00, p10, p01, Lw, Lh, fn) {
+  g.save();
+  g.transform((p10[0] - p00[0]) / Lw, (p10[1] - p00[1]) / Lw, (p01[0] - p00[0]) / Lh, (p01[1] - p00[1]) / Lh, p00[0], p00[1]);
+  try { fn(); } finally { g.restore(); }
+}
+const topDo = (g, x, y, z, w, d, fn) => quadDo(g, iso(x, y, z), iso(x + w, y, z), iso(x, y + d, z), w, d, fn);
+function text(g, s, x, y, size, col, w = 900, align = 'left') {
+  g.font = `${w} ${size}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`; g.fillStyle = col; g.textAlign = align; g.fillText(s, x, y);
+}
+function rr(g, x, y, w, h, r, f) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fillStyle = f; g.fill(); }
+function ledGlow(g, x, y, r, col, on) {
+  g.save();
+  const gr = g.createRadialGradient(x, y, 0, x, y, r * 4);
+  gr.addColorStop(0, hexA(col, .5 * on)); gr.addColorStop(1, hexA(col, 0));
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 4, 0, TAU); g.fill();
+  g.fillStyle = on > .5 ? col : hexA(col, .4); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  g.restore();
+}
+const sProf = t => 0.30 + 0.25 * (0.5 - 0.5 * Math.cos(TAU * t / T));   // calm laptop fan: 30–55 %
+function streaksSide(g, pts, t, spd, col, n, seed) {   // gentle warm air from the side vent, drifting right/up
+  g.save(); g.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const rnd = k => { const s = Math.sin((i + 1) * 12.9898 * (k + seed) + seed * 78.233) * 43758.5453; return s - Math.floor(s); };
+    const u = rnd(1), base = [pts[0][0] + (pts[1][0] - pts[0][0]) * u, pts[0][1] + (pts[1][1] - pts[0][1]) * u];
+    const ph = (t / T * (1 + Math.floor(rnd(3) * 2)) + rnd(4)) % 1;
+    const dx = 16 + 34 * ph, dy = -2 - 26 * ph, len = 8 + 10 * rnd(2);
+    const a = Math.sin(Math.PI * ph) * (.10 + .35 * spd);
+    const x = base[0] + dx, y = base[1] + dy;
+    const gr = g.createLinearGradient(x, y, x - len * .35, y + len);
+    gr.addColorStop(0, hexA(col, 0)); gr.addColorStop(1, hexA(col, a));
+    g.strokeStyle = gr; g.lineWidth = 1.1 + rnd(5) * .8;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x - len * .35, y + len); g.stroke();
+  }
+  g.restore();
+}
+function uiDraw(g, spd) {
+  text(g, 'LAPTOP · STARTER', 18, 32, 17, P.ink, 900);
+  text(g, 'Tier 0 · Starter gift · mid-range laptop', 18, 50, 11, P.mute, 700);
+  const s = 'STARTER GIFT';
+  g.font = '900 12px system-ui,sans-serif';
+  const tw = g.measureText(s).width + 36;
+  rr(g, W - tw - 14, 18, tw, 26, 13, 'rgba(243,146,0,.12)');
+  ledGlow(g, W - tw, 31, 3, P.o2, .75);
+  text(g, s, W - 22, 35.5, 12, '#c96f00', 900, 'right');
+  rr(g, 18, H - 24, W - 36, 6, 3, '#eceef2');
+  rr(g, 18, H - 24, (W - 36) * spd, 6, 3, P.o2);
+  text(g, 'FAN ' + Math.round(spd * 100) + '%', W - 18, H - 31, 10, P.mute, 800, 'right');
+}
+
+/* ---------------- scene ---------------- */
+const LX = 0, LY = 0, LW = 15, LD = 10.4, LH = .75;        // laptop base (units)
+const LIDH = 10.2, TILT = 2.2;                              // lid height, lean back (~102°)
+
+function desk(g) {
+  box(g, -3.4, -3.6, -.9, 22.4, 18.2, .9, { top:'#f2f3f6', left:'#e4e6eb', right:'#d6d9e0' });
+  // soft mat under the laptop
+  topDo(g, -1.2, -1.0, 0, LW + 2.4, LD + 2.6, () => {
+    rr(g, 0, 0, LW + 2.4, LD + 2.6, .9, '#e9ebf0');
+  });
+  // contact shadow
+  poly(g, [iso(LX - .2, LY + .2, 0), iso(LX + LW + .5, LY + .2, 0), iso(LX + LW + .5, LY + LD + .6, 0), iso(LX - .2, LY + LD + .6, 0)], 'rgba(40,50,80,.08)');
+}
+function charger(g, t) {
+  const cx = 16.2, cy = 9.6;
+  // cable: brick -> laptop right side port
+  const a = iso(cx + .2, cy + .9, .35), p = iso(LW, 6.6, .38);
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = '#3a404b'; g.lineWidth = 2.2;
+  g.beginPath(); g.moveTo(a[0], a[1]); g.bezierCurveTo(a[0] + 18, a[1] + 4, p[0] + 26, p[1] + 10, p[0] + 2, p[1]); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = .8;
+  g.beginPath(); g.moveTo(a[0], a[1] - .6); g.bezierCurveTo(a[0] + 18, a[1] + 3.4, p[0] + 26, p[1] + 9.4, p[0] + 2, p[1] - .6); g.stroke();
+  g.restore();
+  box(g, cx, cy, 0, 2.6, 1.7, .9, { top:'#4a505c', left:'#3a3f49', right:'#2f343d', edge:'#262a31' });
+  const l = iso(cx + 2.0, cy + 1.7, .5);
+  ledGlow(g, l[0], l[1], 1.3, P.green, .9);
+}
+function base(g, t) {
+  // body
+  box(g, LX, LY, 0, LW, LD, LH, { top:'#eef0f3', left:'#dfe2e7', right:'#cfd3da', edge:'#b8bdc6' });
+  // rubber feet hint on front face
+  // right-side vent slots (px face)
+  const vz0 = .18, vz1 = .58;
+  for (let i = 0; i < 9; i++) {
+    const y = 1.4 + i * .55;
+    poly(g, [iso(LW, y, vz0), iso(LW, y + .32, vz0), iso(LW, y + .32, vz1), iso(LW, y, vz1)], '#8d939e');
+  }
+  // port + cable plug
+  poly(g, [iso(LW, 6.35, .26), iso(LW, 6.85, .26), iso(LW, 6.85, .5), iso(LW, 6.35, .5)], '#3a404b');
+  // keyboard deck
+  topDo(g, LX, LY, LH, LW, LD, () => {
+    rr(g, 1.25, .9, LW - 2.5, 5.3, .35, '#dfe2e7');              // keyboard well
+    const cols = 14, rows = 5, kw = (LW - 2.9) / cols;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (r === 4 && c > 3 && c < 10) continue;
+        rr(g, 1.45 + c * kw, 1.1 + r * 1.0, kw - .16, .82, .12, '#fbfbfc');
+        g.fillStyle = 'rgba(150,158,170,.35)'; g.fillRect(1.45 + c * kw, 1.1 + r * 1.0 + .7, kw - .16, .12);
+      }
+    }
+    rr(g, 1.45 + 4 * kw, 5.1, 6 * kw - .16, .82, .12, '#fbfbfc');   // space bar
+    rr(g, LW / 2 - 2.5, 6.75, 5.0, 3.0, .35, '#e4e7ec');            // trackpad
+    g.strokeStyle = '#c9cdd5'; g.lineWidth = .05; g.strokeRect(LW / 2 - 2.5, 6.75, 5.0, 3.0);
+  });
+  // power LED on the front edge (py face), slow breathing
+  const on = .55 + .45 * Math.sin(TAU * t / T);
+  const l = iso(LX + 1.4, LY + LD, LH * .5);
+  ledGlow(g, l[0], l[1], 1.1, P.o2, on);
+  const l2 = iso(LX + 2.4, LY + LD, LH * .5);
+  ledGlow(g, l2[0], l2[1], 1.0, P.green, .85);
+}
+function lid(g, t, spd) {
+  const zH = LH, th = .32;
+  const A = (x, k) => iso(x, LY - TILT * k, zH + LIDH * k);       // point on lid front plane
+  const B = (x, k) => iso(x, LY - TILT * k - th, zH + LIDH * k + th * .2);
+  // back shell edge (thickness), right side edge
+  poly(g, [A(LW, 0), A(LW, 1), B(LW, 1), B(LW, 0)], '#c4c9d1', '#b3b8c1', .8);
+  poly(g, [A(0, 1), A(LW, 1), B(LW, 1), B(0, 1)], '#d7dbe1', '#b3b8c1', .8);
+  // front bezel
+  poly(g, [A(0, 0), A(LW, 0), A(LW, 1), A(0, 1)], '#2c313b', '#22262e', .8);
+  // hinge
+  poly(g, [iso(1.2, LY + .02, LH), iso(LW - 1.2, LY + .02, LH), iso(LW - 1.2, LY - .25, LH + .5), iso(1.2, LY - .25, LH + .5)], '#3a404b');
+  // screen content, local coords u: 0..LW (across), v: 0..LIDH (top -> down)
+  quadDo(g, A(0, 1), A(LW, 1), A(0, 0), LW, LIDH, () => {
+    const x0 = .55, y0 = .55, w = LW - 1.1, h = LIDH - 1.5;
+    const bg = g.createLinearGradient(0, y0, 0, y0 + h);
+    bg.addColorStop(0, '#1b2130'); bg.addColorStop(1, '#141924');
+    g.fillStyle = bg; g.fillRect(x0, y0, w, h);
+    // generic fictional miner HUD (no real software, no numbers)
+    g.fillStyle = '#232a3b'; g.fillRect(x0, y0, w, .9);
+    [[.5, '#f39200'], [1.1, '#55607a'], [1.7, '#55607a']].forEach(([dx, c]) => { g.fillStyle = c; g.beginPath(); g.arc(x0 + dx, y0 + .45, .17, 0, TAU); g.fill(); });
+    // spinner ring (one turn per loop)
+    const cx = x0 + 2.6, cy = y0 + 3.4, R = 1.35, ang = TAU * t / T;
+    g.lineWidth = .32; g.strokeStyle = '#2d3549'; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
+    g.strokeStyle = '#f39200'; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, R, ang, ang + 1.9); g.stroke();
+    g.fillStyle = hexA('#f39200', .25 + .2 * Math.sin(TAU * t / T)); g.beginPath(); g.arc(cx, cy, .45, 0, TAU); g.fill();
+    // three status bars, gently breathing
+    for (let i = 0; i < 3; i++) {
+      const bw = 6.2, bx = x0 + 4.8, by = y0 + 2.2 + i * 1.05;
+      g.fillStyle = '#262e40'; g.fillRect(bx, by, bw, .42);
+      const f = .45 + .25 * Math.sin(TAU * (t / T + i * .21)) + i * .05;
+      g.fillStyle = i ? '#55607a' : '#f39200'; g.fillRect(bx, by, bw * f, .42);
+    }
+    // scrolling activity line (period = loop)
+    g.save(); g.beginPath(); g.rect(x0 + .4, y0 + 5.4, w - .8, 2.3); g.clip();
+    g.strokeStyle = hexA('#2fbf71', .85); g.lineWidth = .14; g.beginPath();
+    for (let k = 0; k <= 60; k++) {
+      const u = k / 60, xx = x0 + .4 + u * (w - .8);
+      const ph = TAU * (u * 2 - t / T);
+      const yy = y0 + 6.55 - .45 * Math.sin(ph) - .22 * Math.sin(2 * ph + 1.3);
+      k ? g.lineTo(xx, yy) : g.moveTo(xx, yy);
+    }
+    g.stroke(); g.restore();
+    // soft glare
+    const gl = g.createLinearGradient(x0, y0, x0 + w, y0 + h);
+    gl.addColorStop(0, 'rgba(255,255,255,.07)'); gl.addColorStop(.45, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(255,255,255,.03)');
+    g.fillStyle = gl; g.fillRect(x0, y0, w, h);
+    // fictional wordmark on the bottom bezel
+    g.save(); g.scale(.05, .05);
+    g.font = '800 11px system-ui,sans-serif'; g.fillStyle = '#6b7383'; g.textAlign = 'center';
+    g.fillText('DRIFTBOOK', (LW / 2) / .05, (LIDH - .35) / .05);
+    g.restore();
+  });
+}
+function draw(g, t) {
+  const spd = sProf(t);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  if (!window.__noUI) uiDraw(g, spd);
+  g.save(); g.beginPath(); g.rect(0, 67, W, 390 - 67); g.clip();
+  desk(g);
+  charger(g, t);
+  base(g, t);
+  lid(g, t, spd);
+  const v0 = iso(LW, 1.4, .6), v1 = iso(LW, 6.0, .6);
+  streaksSide(g, [v0, v1], t, spd, '#f39200', 10, 7);
+  g.restore();
+}
+
+const dpr = window.__dpr || 1;
+const cv = document.getElementById('lap'); cv.width = W * dpr; cv.height = H * dpr;
+const ctx = cv.getContext('2d');
+function renderAt(t) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); draw(ctx, t % T); }
+window.renderAt = renderAt;
+if (!window.__capture) { const t0 = performance.now(); const loop = n => { renderAt((n - t0) / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+</script>
+</body></html>
