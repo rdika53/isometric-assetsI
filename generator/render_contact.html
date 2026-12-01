@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>iso-live tiles</title>
+<style>html,body{margin:0;background:transparent}</style>
+</head>
+<body>
+<script src="../iso-live/iso-art.js"></script>
+<script>
+window.__noUI = true;
+window.renderTile = function (id, t, spd, dpr, auto) {
+  dpr = dpr || 2;
+  auto = !!auto;
+  const A = window.IsoArt;
+  const rig = A.byId[id];
+  if (!rig) return '';
+  const cssW = A.W, cssH = A.Y1 - A.Y0;
+  const c = document.createElement('canvas');
+  c.width = Math.round(cssW * dpr);
+  c.height = Math.round(cssH * dpr);
+  const g = c.getContext('2d');
+  const s = cssW / A.W;
+  g.setTransform(dpr * s, 0, 0, dpr * s, 0, -A.Y0 * dpr * s);
+  g.clearRect(0, A.Y0, A.W, A.Y1 - A.Y0);
+  g.save();
+  rig.draw(g, t, spd, auto, rig);
+  g.restore();
+  return c.toDataURL('image/png');
+};
+</script>
+</body>
+</html>

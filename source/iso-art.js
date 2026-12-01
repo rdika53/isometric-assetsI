@@ -26,20 +26,34 @@ const RIGS = [
   { id:'c15', title:'GT RIG', sub:'Open-air · 6× GPU blower · 11 fan', base:180, unit:'MH/s', draw:drawGPUSingle, mx:180, my:230, k:.77, ax:-26.5, ay:222 },
   { id:'c16', title:'RX RIG', sub:'Open-air · 6× GPU dual-fan · 17 fan', base:192, unit:'MH/s', draw:drawGPUSingle, card:gpuDual, nc:6, th:1.8, hh:5.6, mx:180, my:230, k:.77, ax:-26.5, ay:222 },
   { id:'c17', title:'RTX RIG', sub:'Open-air · 5× GPU triple-fan · 20 fan', base:850, unit:'MH/s', draw:drawGPUSingle, card:gpuTriple, nc:5, th:2.9, hh:6.2, D:15, mx:180, my:230, k:.72, ax:44.9, ay:222 },
-  { id:'c2', title:'CPU · STOCK',  sub:'Tier 1 · Breeze S1 stock · 1 fan',   base:4.2,  unit:'kH/s', draw:drawCPUVariant, cooler:coolerStock,  seed:0, k:1.17, ax:234.6, ay:344.7 },
-  { id:'c3', title:'CPU · TOWER',  sub:'Tier 2 · FrostPeak T1 · 1 fan',      base:6.8,  unit:'kH/s', draw:drawCPUVariant, cooler:coolerSingle, seed:1, k:1.17, ax:234.6, ay:344.7 },
-  { id:'c4', title:'CPU · DUAL',   sub:'Tier 3 · FrostPeak PA-D2 · 2 fan',   base:8.6,  unit:'kH/s', draw:drawCPUVariant, cooler:coolerDual,   seed:2, k:1.17, ax:234.6, ay:344.7 },
-  { id:'c5', title:'CPU · AIO',    sub:'Tier 4 · Glacier 240 AIO · 2 fan',   base:10.4, unit:'kH/s', draw:drawCPUVariant, cooler:coolerAIO,    seed:3, aio:true, k:1.08, ax:193.0, ay:305.0 },
+  { id:'c2', title:'TIDEM1', sub:'TideM1 · stock cooler · 1 fan',  base:4.2,  unit:'kH/s', draw:drawCPUVariant, cooler:coolerStock,  seed:0, k:1.17, ax:234.6, ay:344.7 },
+  { id:'c3', title:'TIDEM2', sub:'TideM2 · tower cooler · 1 fan',  base:6.8,  unit:'kH/s', draw:drawCPUVariant, cooler:coolerSingle, seed:1, k:1.17, ax:234.6, ay:344.7 },
+  { id:'c4', title:'TIDEM3', sub:'TideM3 · dual tower · 2 fan',    base:8.6,  unit:'kH/s', draw:drawCPUVariant, cooler:coolerDual,   seed:2, k:1.17, ax:234.6, ay:344.7 },
+  { id:'c5', title:'TIDEM4', sub:'TideM4 · 240 AIO · 2 fan',       base:10.4, unit:'kH/s', draw:drawCPUVariant, cooler:coolerAIO,    seed:3, aio:true, k:1.08, ax:193.0, ay:305.0 },
   { id:'c20', title:'TIDECORE', sub:'TideCore S2 · dual CPU · 8 RAM · RandomX', base:18, unit:'kH/s', draw:drawServer2U, seed:8, k:1.14, ax:188, ay:230 },
-  { id:'c21', title:'TIDECORE DUAL', sub:'TideCore S2 Dual · 2× 2U stacked · RandomX', base:36, unit:'kH/s', draw:drawServer2UDual, seed:9, k:1.04, ax:192, ay:246 },
-  { id:'c7',  title:'ASIC · H1',      sub:'HashBrick H1 · SHA-256 · 2 fan',      base:14,  unit:'TH/s', draw:drawModel, model:'h9',  mx:203.5, my:282, k:1 },
-  { id:'c12', title:'ASIC · H2 DUAL', sub:'HashBrick H2 Dual · SHA-256 · 4 fan', base:28, unit:'TH/s', draw:drawModel2, mx:180, my:230, k:.94, ax:-94.7, ay:728.7 },
-  { id:'c8',  title:'ASIC · H3 PRO', sub:'HashBrick H3 Pro · SHA-256 · 4 fan', base:53,  unit:'TH/s', draw:drawModel, model:'h17', mx:189, my:288, k:1 },
-  { id:'c10', title:'ASIC · H4',     sub:'HashBrick H4 · SHA-256 · 4 fan',     base:200, unit:'TH/s', draw:drawModel, model:'h21', mx:208.5, my:260, k:1 },
-  { id:'c13', title:'ASIC · H4 DUAL', sub:'HashBrick H4 Dual · SHA-256 · 8 fan', base:400, unit:'TH/s', draw:drawModelDual, model:'h21', mx:180, my:230, k:.78, ax:64.8, ay:348.1,
+  { id:'c21', title:'TIDECORE x2', sub:'TideCore S2 ×2 · 2× 2U stacked · RandomX', base:36, unit:'kH/s', draw:drawServer2UDual, seed:9, k:1.04, ax:192, ay:246 },
+  { id:'c7',  title:'ASIC · H1',      sub:'HashBrick H1 · Scrypt · DOGE · 2 fan',      base:.5,   unit:'GH/s', draw:drawModel, model:'h9',  mx:203.5, my:282, k:1 },
+  { id:'c12', title:'ASIC · H2 DUAL', sub:'HashBrick H2 Dual · Scrypt · DOGE · 4 fan', base:1,    unit:'GH/s', draw:drawModel2, model:'h9', mx:180, my:230, k:.94, ax:-94.7, ay:728.7 },
+  { id:'c8',  title:'ASIC · H3', sub:'HashBrick H3 · Scrypt · DOGE · 4 fan', base:1.9,  unit:'GH/s', draw:drawModel, model:'h17', mx:189, my:288, k:1 },
+  { id:'c10', title:'ASIC · H4',     sub:'HashBrick H4 · Scrypt · DOGE · 4 fan',     base:7.1,  unit:'GH/s', draw:drawModel, model:'h21', mx:208.5, my:260, k:1 },
+  { id:'c13', title:'ASIC · H4 DUAL', sub:'HashBrick H4 Dual · Scrypt · DOGE · 8 fan', base:14.3, unit:'GH/s', draw:drawModelDual, model:'h21', mx:180, my:230, k:.78, ax:64.8, ay:348.1,
     off:[9.3, -2.2], u2:{ ph:[1.75, 3.05], seed:67, pf:.85, lp:.37 } },
-  { id:'c11', title:'ASIC · H5 HYDRO', sub:'HashBrick H5 Hydro · SHA-256 · hidro', base:580, unit:'TH/s', draw:drawModel, model:'h23', mx:245.5, my:245, k:1 },
-  { id:'c14', title:'ASIC · H5 HYDRO DUAL', sub:'HashBrick H5 Hydro Dual · SHA-256 · hidro', base:1160, unit:'TH/s', draw:drawModelDual, model:'h23', mx:180, my:230, k:.79, ax:217.6, ay:308.1,
+  { id:'c11', title:'ASIC · H5 HYDRO', sub:'HashBrick H5 Hydro · Scrypt · DOGE · hidro', base:20.7, unit:'GH/s', draw:drawModel, model:'h23', mx:245.5, my:245, k:1 },
+  { id:'c14', title:'ASIC · H5 HYDRO DUAL', sub:'HashBrick H5 Hydro Dual · Scrypt · DOGE · hidro', base:41.4, unit:'GH/s', draw:drawModelDual, model:'h23', mx:180, my:230, k:.79, ax:217.6, ay:308.1,
+    off:[8.6, -2.2], u2:{ seed:77, hp:.5, lp:.41 } },
+  /* v1202: TideCore cluster (Cluster category): n x TideCore S2 stacked on a rack base. RandomX. */
+  { id:'c22', title:'TIDECORE x3', sub:'TideCore S2 ×3 · 3× 2U stacked · RandomX', base:54,  unit:'kH/s', draw:drawTideCoreStack, stack:3, seed:10, S:9.35, ox:194, oy:240, k:.92, ax:194, ay:240 },
+  { id:'c23', title:'TIDECORE x4', sub:'TideCore S2 ×4 · 4× 2U stacked · RandomX', base:72,  unit:'kH/s', draw:drawTideCoreStack, stack:4, seed:11, S:9.35, ox:194, oy:252, k:.82, ax:194, ay:252 },
+  { id:'c24', title:'TIDECORE x5', sub:'TideCore S2 ×5 · 5× 2U stacked · RandomX', base:90,  unit:'kH/s', draw:drawTideCoreStack, stack:5, seed:12, S:9.35, ox:194, oy:260, k:.74, ax:194, ay:260 },
+  /* v1202b: HashBrick PRO line (BTC / SHA-256). Same chassis; gold trim + PRO plate + Bitcoin coin badge. Regular line is DOGE / Scrypt. */
+  { id:'c25', title:'ASIC · H1 PRO',      sub:'HashBrick H1 PRO · SHA-256 · BTC · 2 fan',      base:14,   unit:'TH/s', draw:drawModel,  model:'h9p',  mx:203.5, my:282, k:1 },
+  { id:'c26', title:'ASIC · H2 DUAL PRO', sub:'HashBrick H2 Dual PRO · SHA-256 · BTC · 4 fan', base:28,   unit:'TH/s', draw:drawModel2, model:'h9p',  mx:180, my:230, k:.94, ax:-94.7, ay:728.7 },
+  { id:'c27', title:'ASIC · H3 PRO',      sub:'HashBrick H3 PRO · SHA-256 · BTC · 4 fan',      base:53,   unit:'TH/s', draw:drawModel,  model:'h17p', mx:189, my:288, k:1 },
+  { id:'c28', title:'ASIC · H4 PRO',      sub:'HashBrick H4 PRO · SHA-256 · BTC · 4 fan',      base:200,  unit:'TH/s', draw:drawModel,  model:'h21p', mx:208.5, my:260, k:1 },
+  { id:'c29', title:'ASIC · H4 DUAL PRO', sub:'HashBrick H4 Dual PRO · SHA-256 · BTC · 8 fan', base:400,  unit:'TH/s', draw:drawModelDual, model:'h21p', mx:180, my:230, k:.78, ax:64.8, ay:348.1,
+    off:[9.3, -2.2], u2:{ ph:[1.75, 3.05], seed:67, pf:.85, lp:.37 } },
+  { id:'c30', title:'ASIC · H5 HYDRO PRO', sub:'HashBrick H5 Hydro PRO · SHA-256 · BTC · hidro', base:580,  unit:'TH/s', draw:drawModel,  model:'h23p', mx:245.5, my:245, k:1 },
+  { id:'c31', title:'ASIC · H5 HYDRO DUAL PRO', sub:'HashBrick H5 Hydro Dual PRO · SHA-256 · BTC · hidro', base:1160, unit:'TH/s', draw:drawModelDual, model:'h23p', mx:180, my:230, k:.79, ax:217.6, ay:308.1,
     off:[8.6, -2.2], u2:{ seed:77, hp:.5, lp:.41 } },
 ];
 
@@ -675,11 +689,108 @@ function brushed(g, plane, x, y, z, len, hgt, along) {   // tekstur aluminium br
     else for (let u = .2, i = 0; u < len - .1; u += .2, i++) { g.strokeStyle = i % 3 ? 'rgba(255,255,255,.4)' : 'rgba(150,158,170,.2)'; g.beginPath(); g.moveTo(u, .1); g.lineTo(u, hgt - .1); g.stroke(); }
   });
 }
+/* v1202b: PRO=true while a PRO chassis is drawn: charcoal/gold nameplates + gold trim.
+   Every HashBrick gets a coin identity badge on the +x face (u runs right-to-left, so glyphs are flipped):
+   regular = Dogecoin Ð on a gold coin (Scrypt / DOGE); PRO = Bitcoin ₿ on an orange coin (SHA-256 / BTC). */
+let PRO = false;
+const GOLD = '#d9a521', GOLD_L = '#f6dc7e', GOLD_D = '#8f6a10';
+function proFitText(g, label, cx, y, w, size) {
+  g.font = `900 ${size}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+  const mw = g.measureText(label).width, fit = Math.min(size, size * (w * .86) / Math.max(mw, .001));
+  text(g, label, cx, y, fit, GOLD_L, 900, 'center');
+}
+function proPlate(g, x, y, w, h) {
+  rr(g, x, y, w, h, .08, '#23262d');
+  g.strokeStyle = GOLD; g.lineWidth = Math.max(.9 / S, .03); g.beginPath(); g.roundRect ? g.roundRect(x + .03, y + .03, w - .06, h - .06, .06) : g.rect(x + .03, y + .03, w - .06, h - .06); g.stroke();
+}
+function proLabel(label) { return /PRO/.test(label) ? label : label + ' PRO'; }
 function modelTag(g, x, y, w, h, label, size) {   // nameplate kuning di muka depan (+y)
+  if (PRO) { proPlate(g, x, y, w, h); proFitText(g, proLabel(label), x + w / 2, y + h * .72, w, size); return; }
   rr(g, x, y, w, h, .06, '#f2c230');
   text(g, label, x + w / 2, y + h * .74, size, '#2b2f38', 900, 'center');
 }
+function coinDisc(g, r, light, mid, dark) {
+  g.beginPath(); g.arc(0, .07 * r, r * 1.08, 0, TAU); g.fillStyle = 'rgba(40,44,52,.30)'; g.fill();
+  const gr = g.createRadialGradient(-r * .32, -r * .34, r * .08, 0, 0, r);
+  gr.addColorStop(0, light); gr.addColorStop(.55, mid); gr.addColorStop(1, dark);
+  g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fillStyle = gr; g.fill();
+  g.lineWidth = Math.max(r * .11, .05); g.strokeStyle = dark; g.stroke();
+  // milled rim
+  g.save();
+  g.strokeStyle = 'rgba(255,255,255,.32)'; g.lineWidth = Math.max(r * .028, .018);
+  for (let i = 0; i < 28; i++) {
+    const a = i * TAU / 28, c = Math.cos(a), s = Math.sin(a);
+    g.beginPath(); g.moveTo(c * r * .90, s * r * .90); g.lineTo(c * r * .99, s * r * .99); g.stroke();
+  }
+  g.restore();
+  g.beginPath(); g.arc(0, 0, r * .78, 0, TAU);
+  g.lineWidth = Math.max(r * .05, .025); g.strokeStyle = 'rgba(0,0,0,.18)'; g.stroke();
+}
+function glyphDoge(g, s) {
+  // Dogecoin Ð (eth): solid rounded D + one bar through the stem, even-odd hole.
+  const stemL = -s * .28, stemR = -s * .06, yT = -s * .44, yB = s * .44;
+  g.beginPath();
+  g.moveTo(stemL, yT); g.lineTo(stemR, yT);
+  g.bezierCurveTo(s * .58, yT, s * .58, yB, stemR, yB);
+  g.lineTo(stemL, yB); g.closePath();
+  const hL = stemR + s * .03, hT = yT + s * .18, hB = yB - s * .18;
+  g.moveTo(hL, hT); g.lineTo(hL, hB);
+  g.bezierCurveTo(s * .30, hB, s * .30, hT, hL, hT);
+  g.closePath();
+  g.fill('evenodd');
+  g.fillRect(-s * .46, -s * .09, s * .46, s * .18);
+}
+function glyphBtc(g, s) {
+  // Bitcoin ₿: B + two bars that cross the stem and stick out left, slight clockwise tilt.
+  g.save(); g.rotate(14 * Math.PI / 180);
+  const stemL = -s * .18, stemR = 0, yT = -s * .44, yB = s * .44, yM = 0;
+  g.beginPath();
+  g.moveTo(stemL, yT); g.lineTo(stemR, yT);
+  g.bezierCurveTo(s * .48, yT, s * .48, yM, stemR, yM);
+  g.bezierCurveTo(s * .56, yM, s * .56, yB, stemR, yB);
+  g.lineTo(stemL, yB); g.closePath();
+  const hL = stemR + s * .03;
+  g.moveTo(hL, yT + s * .15); g.lineTo(hL, yM - s * .09);
+  g.bezierCurveTo(s * .22, yM - s * .09, s * .22, yT + s * .15, hL, yT + s * .15);
+  g.closePath();
+  g.moveTo(hL, yM + s * .09); g.lineTo(hL, yB - s * .15);
+  g.bezierCurveTo(s * .26, yB - s * .15, s * .26, yM + s * .09, hL, yM + s * .09);
+  g.closePath();
+  g.fill('evenodd');
+  g.fillRect(-s * .40, -s * .22, s * .44, s * .13);
+  g.fillRect(-s * .40, s * .07, s * .44, s * .13);
+  g.fillRect(stemL - s * .08, yT - s * .09, s * .30, s * .11);
+  g.fillRect(stemL - s * .08, yB - s * .02, s * .30, s * .11);
+  g.restore();
+}
+function coinBadge(g, cu, cv, r, kind) {
+  g.save(); g.translate(cu, cv); g.scale(-1, 1);   // flip so the mark reads left→right on the +x face
+  if (kind === 'btc') {
+    coinDisc(g, r, '#ffd08a', '#f7931a', '#c4680a');
+    g.fillStyle = '#ffffff';
+    glyphBtc(g, r * .86);
+  } else {
+    coinDisc(g, r, '#ffe07a', '#e8b923', '#9a7a12');
+    g.fillStyle = '#5a3d08';
+    glyphDoge(g, r * .86);
+  }
+  g.restore();
+}
+function asicSideExtras(g, Lb, M) {   // gold trim (PRO only) + coin badge near the rear, clear of HASHBRICK / nameplate
+  const H = M.H;
+  if (M.pro) {
+    [[0, .3], [H - .3, .3]].forEach(([v, h]) => { rr(g, 0, v, Lb, h, .05, GOLD); rr(g, 0, v, Lb, h * .38, .05, GOLD_L); });
+  }
+  const c = M.coin || { v: H * .5, r: .62, u: 1.7 };
+  coinBadge(g, c.u == null ? 1.7 : c.u, c.v, c.r, M.pro ? 'btc' : 'doge');
+}
 function modelTagX(g, x, y, w, h, label, size) {   // nameplate di muka +x: di-flip agar terbaca kiri→kanan di layar
+  if (PRO) {
+    const px = x - w * .3, pw = w * 1.3;
+    proPlate(g, px, y, pw, h);
+    g.save(); g.translate(px + pw / 2, y + h * .72); g.scale(-1, 1); proFitText(g, proLabel(label), 0, 0, pw, size); g.restore();
+    return;
+  }
   rr(g, x, y, w, h, .06, '#f2c230');
   g.save(); g.translate(x + w / 2, y + h * .74); g.scale(-1, 1);
   text(g, label, 0, 0, size, '#2b2f38', 900, 'center');
@@ -757,6 +868,10 @@ function coupling(g, x, y) {          // v33: kopling cepat bulat di lantai (bad
 }
 
 function asicModel(g, t, spd, auto, M) {
+  PRO = !!M.pro;
+  try { asicModel0(g, t, spd, auto, M); } finally { PRO = false; }
+}
+function asicModel0(g, t, spd, auto, M) {
   const { W, L, H, fd = 0, fs = 0, rows = 0 } = M;
   const Lb = L - 2 * fd, C = M.col;
   const fz = k => (H - (M.topH || 0) - rows * fs) / 2 + k * fs;          // fan bertumpuk, di tengah tinggi badan
@@ -771,7 +886,7 @@ function asicModel(g, t, spd, auto, M) {
   // badan
   box(g, 0, 0, 0, W, Lb, H, C);
   brushed(g, 'px', W, 0, H, Lb, H, 'u'); brushed(g, 'pz', 0, 0, H, W, Lb, 'v');
-  faceDo(g, 'px', W, 0, H, () => M.side(g, Lb));
+  faceDo(g, 'px', W, 0, H, () => { M.side(g, Lb); asicSideExtras(g, Lb, M); });
   if (M.top) M.top(g, Lb, t);
   if (M.pcie) {
     pcieY.forEach(y => box(g, W - 2.1, y, H, 1.1, 1.1, .5, DK6));
@@ -781,7 +896,7 @@ function asicModel(g, t, spd, auto, M) {
     pcieY.forEach((_, k) => CB(cab(k).filter(q => q[0] > -.05 && q[2] > H - .05), k));
   }
   // muka depan (casing) + panel PSU/kontrol
-  faceDo(g, 'py', 0, Lb, H, () => M.front(g, t, spd, auto, M));
+  faceDo(g, 'py', 0, Lb, H, () => { M.front(g, t, spd, auto, M); if (M.pro) { rr(g, 0, 0, W, .3, .05, GOLD); rr(g, 0, 0, W, .12, .05, GOLD_L); } });
   for (let k = 0; k < rows; k++) bigFan(g, 0, Lb, fz(k), fs, fd, t, spd, auto, M.ph[k]);
   if (M.after) M.after(g, t, spd, auto, Lb, M);
   for (let k = 0; k < rows; k++) { const fc = iso(fs / 2, Lb + fd, fz(k) + fs / 2); streaksDir(g, fc[0] - CO * 40, fc[1] + SI * 40, 22 + fs * 3, CO, -SI, 26, t, spd, '#f39a3c', 7, M.seed + 20 + k); }
@@ -794,7 +909,7 @@ const MODELS = {
     side: (g, Lb) => { const H = 6.3; [H * .3, H * .68].forEach(v => { rr(g, .4, v - .09, Lb - .8, .18, .09, '#a9afb9'); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1 / S; g.beginPath(); g.moveTo(.5, v + .14); g.lineTo(Lb - .5, v + .14); g.stroke(); }); embossX(g, Lb, H, 'HASHBRICK', H * .53, .85); modelTagX(g, Lb - 2.0, 5.15, 1.5, .55, 'H1', .4); },
     front: () => {} },
   h17: { W:7.1, L:11.9, H:11.9, topH:1.1, fd:1.5, fs:4.8, rows:2, ph:[.3, 1.9], col:WH6, seed:41,
-    side: (g, Lb) => { embossX(g, Lb, 10.8, 'HASHBRICK', 8.2, .9); modelTagX(g, Lb - 2.6, 9.7, 2.4, .58, 'H3 PRO', .36); },
+    side: (g, Lb) => { embossX(g, Lb, 10.8, 'HASHBRICK', 8.2, .9); modelTagX(g, Lb - 2.6, 9.7, 2.4, .58, 'H3', .36); },
     top: (g, Lb, t) => {                                                                // kotak kontrol di atas depan
       box(g, .3, Lb - 3.9, 10.8, 6.5, 3.6, 1.1, { top:'#f3f4f6', left:'#e7e9ed', right:'#d3d7de', edge:'#a9afba' });
       faceDo(g, 'py', .3, Lb - .3, 11.9, () => { rr(g, .3, .3, .7, .14, .04, '#2f343c'); ledPanel(g, 1.5, .25, t, .2); rr(g, 4.2, .3, 1.6, .38, .08, '#2f343c'); });
@@ -839,7 +954,7 @@ const MODELS = {
     },
     front: (g, t, spd, auto, M) => {
       rr(g, .3, .3, 6.2, 7.8, .2, '#dfe3e8');                                        // panel depan
-      modelTag(g, .6, 3.55, 1.35, .6, 'H5', .36);                                     // label model
+      if (PRO) modelTag(g, .5, 3.55, 1.0, .6, 'PRO', .36); else modelTag(g, .6, 3.55, 1.35, .6, 'H5', .36);                                     // label model
       g.beginPath(); g.arc(1.3, 5.6, .55, 0, TAU); g.fillStyle = '#2f343c'; g.fill(); g.beginPath(); g.arc(1.3, 5.6, .3, 0, TAU); g.fillStyle = '#4a505b'; g.fill();   // soket daya bulat
       ledPanel(g, .55, .6, t, .55 + (M.lp || 0));
       [[2.45, 1.6], [2.45, 6.2]].forEach(([u, v]) => rr(g, u, v, 4.3, 1.2, .12, '#cfd4db'));   // manifold atas/bawah (v36: digeser ke kanan)
@@ -872,14 +987,21 @@ const MODELS = {
       fadeEnd(xB, Lb + 4.0);
     } }
 };
+// v1202b: coin badge positions (rear of the +x face, clear of HASHBRICK / nameplates). Regular = DOGE, PRO = BTC.
+MODELS.h9.H = 6.3;  MODELS.h9.coin  = { u:1.50, v:3.15, r:1.25 };
+MODELS.h17.coin = { u:1.55, v:4.55, r:1.35 };
+MODELS.h21.coin = { u:1.60, v:5.70, r:1.35 };
+MODELS.h23.coin = { u:1.80, v:4.15, r:1.40 };
+['h9', 'h17', 'h21', 'h23'].forEach(k => { MODELS[k + 'p'] = { ...MODELS[k], pro:true }; });
 // v27: 2 unit H1 berdampingan (ex-H9; id model tetap h9) (digeser sedikit ke belakang, celah kecil), fase kipas/LED/partikel beda
 function drawModel2(g, t, spd, auto, rig) {
   bgClear(g);
   S = 12; OX = rig.mx; OY = rig.my;
   ui(g, rig, spd);
   const ox = OX, oy = OY, at = (X, Y) => { OX = ox + (X - Y) * CO * S; OY = oy + (X + Y) * SI * S; };
-  at(0, 0);      asicModel(g, t, spd, auto, MODELS.h9);
-  at(6.8, -1.6); asicModel(g, t, spd, auto, { ...MODELS.h9, ph:[2.45], seed:37 });
+  const M = MODELS[rig.model || 'h9'];
+  at(0, 0);      asicModel(g, t, spd, auto, M);
+  at(6.8, -1.6); asicModel(g, t, spd, auto, { ...M, ph:[2.45], seed:37 });
   OX = ox; OY = oy;
 }
 // v28: tile dual generik (H4 Dual, H5 Hydro Dual) — unit ke-2 digeser rig.off, override fase lewat rig.u2
@@ -1400,7 +1522,7 @@ function coolerDualTop(g, t, spd, auto, D) {
   finFace(g, 'px', tx + tw, yB, tz + th, td, th);
   finFace(g, 'py', tx, yB + td, tz + th, tw, th);
   xe.forEach(x => pipeTip(g, x, yB + td / 2, tz + th));               // 6 ujung tower depan
-  faceDo(g, 'pz', tx, yB, tz + th, () => text(g, 'FrostPeak PA-D2', tw - .4, td - .2, .4, '#9aa0ab', 900, 'right'));
+  faceDo(g, 'pz', tx, yB, tz + th, () => text(g, 'TideM3', tw - .4, td - .2, .42, '#9aa0ab', 900, 'right'));
   fanFrameVol(g, fx, yB + td, fz, fw, fh, t, spd, auto, 3, 2.3);  // v21: kipas depan desain v20, fase beda
 }
 function coolerAIO(g, t, spd, auto) {
@@ -1416,7 +1538,7 @@ function coolerAIO(g, t, spd, auto) {
     g.save(); g.globalAlpha = .22; g.strokeStyle = cg; g.lineWidth = .4; g.beginPath(); g.arc(1.5, 1.5, 1.2, 0, TAU); g.stroke(); g.restore();
     g.strokeStyle = cg; g.lineWidth = .16; g.beginPath(); g.arc(1.5, 1.5, 1.2, 0, TAU); g.stroke();
     g.beginPath(); g.arc(1.5, 1.5, .85, 0, TAU); g.fillStyle = '#1c1f24'; g.fill(); g.strokeStyle = '#6b727d'; g.lineWidth = 1 / S; g.stroke();
-    text(g, 'G', 1.5, 1.74, .7, '#c9ced6', 900, 'center');
+    text(g, 'M4', 1.5, 1.74, .55, '#c9ced6', 900, 'center');
   });
   return { heat:[5, 6, BZ + 1.8], hw:20, hh:80, top:[3.5, 4.5, BZ + 1.5], post: () => {
     // radiator 240 di depan-kiri (posisi PSU v4), 2 kipas gaya GPU menghadap depan
@@ -1769,6 +1891,31 @@ function drawServer2UDual(g, t, spd, auto, rig) {
     drawTideCoreChassis(g, t, spd, auto, rig, { open:false, shadow:true, heat:false, ph:2.1, leftEar:true });
     ZOFF = CH + SEAM;
     drawTideCoreChassis(g, t, spd, auto, rig, { open:true, shadow:false, heat:true, ph:0, leftEar:true });
+  } finally {
+    ZOFF = 0;
+  }
+}
+
+// v1202: Cluster = n x TideCore S2 stacked (same look as TideCore Dual): top unit open, lower units closed lid, rack ears on all,
+// on a low rack base. Scaled down via rig.k about (ax, ay) so 5-stack still fits the 720x646 crop.
+function drawTideCoreStack(g, t, spd, auto, rig) {
+  if (window.__transparent) g.clearRect(0, 0, W, H);
+  else bgClear(g);
+  S = rig.S || 9.35;
+  OX = rig.ox; OY = rig.oy;
+  ui(g, rig, spd);
+  const CH = 3.7, SEAM = .1, BASE = .5, n = rig.stack;
+  try {
+    ZOFF = 0;
+    floorShadow(g, -.9, -.9, 13.6 + 2.0, 17.6 + 1.6);
+    // rack base / plinth (dark steel) under the bottom unit
+    box(g, -.35, -.35, 0, 13.6 + .7, 17.6 + .7, BASE - .12, { top:'#5a616c', left:'#3a3f47', right:'#2c3036', edge:'#16191d' });
+    box(g, -.12, -.12, BASE - .12, 13.6 + .24, 17.6 + .24, .12, { top:'#4a505b', left:'#30353c', right:'#262a30', edge:'#16191d' });
+    for (let i = 0; i < n; i++) {
+      const top = i === n - 1;
+      ZOFF = BASE + i * (CH + SEAM);
+      drawTideCoreChassis(g, t, spd, auto, rig, { open: top, shadow: false, heat: top, ph: top ? 0 : 2.1 + (n - 2 - i) * 1.7, leftEar: true });
+    }
   } finally {
     ZOFF = 0;
   }
