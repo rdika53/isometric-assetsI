@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bitcoin Idle: Cloud Mining Farm — GDD Lock</title><style>body{margin:0;background:#f6f7f9;color:#1d2330;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}main{max-width:720px;margin:0 auto;padding:28px 22px 60px;background:#fff;min-height:100vh}h1{font-size:1.7em;margin:0 0 4px}h2{font-size:1.1em;margin:1.6em 0 .4em;padding-bottom:4px;border-bottom:2px solid #1f5fbf;color:#1f5fbf}ul,ol{padding-left:1.2em;margin:.3em 0}li{margin:.15em 0}strong{color:#111}</style></head><body><main><h1>Bitcoin Idle: Cloud Mining Farm</h1>
-<p><strong>GDD Lock — 30 Nov 2026.</strong> Isinya cuma keputusan Chill yang sudah dikunci.</p>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bitcoin Idle: Cloud Mining Farm — GDD Lock</title><style>body{margin:0;background:#f6f7f9;color:#1d2330;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}main{max-width:720px;margin:0 auto;padding:28px 22px 60px;background:#fff;min-height:100vh}h1{font-size:1.7em;margin:0 0 4px}h2{font-size:1.1em;margin:1.6em 0 .4em;padding-bottom:4px;border-bottom:2px solid #1f5fbf;color:#1f5fbf}ul,ol{padding-left:1.2em;margin:.3em 0}li{margin:.15em 0}strong{color:#111}table{border-collapse:collapse;width:100%;margin:.6em 0 1em;font-size:.92em}th,td{border:1px solid #d8dee8;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eef3fb;color:#1f5fbf;font-weight:600}</style></head><body><main><h1>Bitcoin Idle: Cloud Mining Farm</h1>
+<p><strong>GDD Lock — 30 Nov 2026, direvisi 2 Des 2026.</strong> Isinya cuma keputusan Chill yang sudah dikunci.</p>
 <h2>Konsep</h2>
 <ul>
 <li><strong>Crypto idle cloud mining farm.</strong> Farm pemain itu virtual dan jalan di server game.</li>
@@ -12,14 +12,16 @@
 <li><strong>BTC</strong>: SHA-256, ASIC.</li>
 <li><strong>XMR</strong>: RandomX, CPU.</li>
 <li><strong>ETC</strong>: Etchash, GPU.</li>
-<li><strong>DOGE</strong>: Scrypt, ASIC jalur <strong>PRO</strong> (HashBrick PRO). Keputusan Chill 2 Des 2026. DOGE belum masuk daftar pasar.</li>
+<li><strong>DOGE</strong>: Scrypt, ASIC jalur biasa (HashBrick, bukan PRO). Keputusan Chill 2 Des 2026. DOGE juga masuk daftar pasar (menggantikan TRX).</li>
 <li><strong>ETH</strong> cuma di pasar, tidak di-mining.</li>
 <li>Logo pakai logo asli koinnya.</li>
 </ul>
 <h2>Mulai</h2>
 <ul>
 <li>Mulai dengan <strong>$0</strong> dan miner paling lemah: <strong>Tidebook</strong>. Ini satu-satunya miner <strong>multi-algo</strong>, dan cuma dipakai di awal permainan. Bisa mining <strong>SHA-256, RandomX, maupun Etchash</strong>.</li>
+<li>Bonus pemain baru: <strong>24 Token</strong>, sekali per akun.</li>
 <li>Saat upgrade laptop pertama, pemain pilih <strong>1 dari 3 jalur</strong>: <strong>RandomX</strong> (XMR), <strong>SHA-256</strong> (BTC), atau <strong>Etchash</strong> (ETC).</li>
+<li>Jalur <strong>Scrypt / DOGE</strong> tidak dipilih di upgrade laptop pertama. DOGE di-mining setelah pemain punya <strong>HashBrick biasa</strong> (bukan PRO).</li>
 <li>Lalu naik terus sampai skala industri.</li>
 </ul>
 <h2>Daftar miner</h2>
@@ -73,6 +75,25 @@
 <li><strong>HashBrick H5 Hydro Dual PRO</strong></li>
 </ul></li>
 </ol>
+<p>File tile, spesifikasi art, dan repo ada di bagian <strong>Isometric tiles / Art</strong>.</p>
+<h2>Isometric tiles / Art</h2>
+<p>Spesifikasi art final, 2 Des 2026. Nama miner tetap di <strong>Daftar miner</strong>; di sini file tile, algo/koin menurut <code>catalog.mjs</code> iso-live, dan repo.</p>
+<ul>
+<li>Pipeline <strong>v36</strong>: kamera iso <strong>30°</strong>, crop transparan <strong>720×646 @2x</strong>.</li>
+<li>GIF TideCore: <strong>40 frame, 16 fps</strong> (loop 2,5 detik), di bawah <strong>1 MB</strong>.</li>
+<li>Merek hardware fiktif saja (Tidebook, TideM, TideCore, HashBrick, VOLTA, VoltBox, Breeze, FrostPeak, Glacier, Tidepool).</li>
+<li>Repo: <a href="https://github.com/rdika53/isometric-assetsI">https://github.com/rdika53/isometric-assetsI</a> — commit <strong>c5d966e</strong> (<code>c5d966e633fa2f36402ab8761ec8aa2522ba80ec8e507bca5c63619786b3704f</code>). File ada di <code>tiles-final/</code>.</li>
+</ul>
+<p>29 tile PNG, plus GIF untuk TideCore sampai TideCore x5:</p>
+<ol>
+<li><strong>Tidebook</strong> — <code>c0-tidebook.png</code>. Multi-algo starter: SHA-256 / RandomX / Etchash (BTC / XMR / ETC), hashrate kecil. Tidak menambang DOGE.</li>
+<li><strong>CPU</strong> (RandomX, XMR) — <code>c2-tidem1.png</code> TideM1, <code>c3-tidem2.png</code> TideM2, <code>c4-tidem3.png</code> TideM3, <code>c5-tidem4.png</code> TideM4.</li>
+<li><strong>PC</strong> (Etchash, ETC, menurut catalog iso-live) — <code>c18-tiderx.png</code> TideRX, <code>c19-tidertx.png</code> TideRTX.</li>
+<li><strong>GPU Rig</strong> (Etchash, ETC) — <code>c15-gt-rig.png</code> GT Rig, <code>c16-rx-rig.png</code> RX Rig, <code>c17-rtx-rig.png</code> RTX Rig.</li>
+<li><strong>TideCore</strong> (RandomX, XMR): unit terbuka / ditumpuk, LED HDD kedip, ada GIF — <code>c20-tidecore.png</code> + <code>.gif</code>, <code>c21-tidecore-x2.png</code> + <code>.gif</code>, <code>c22-tidecore-x3.png</code> + <code>.gif</code>, <code>c23-tidecore-x4.png</code> + <code>.gif</code>, <code>c24-tidecore-x5.png</code> + <code>.gif</code>.</li>
+<li><strong>ASIC DOGE</strong> (Scrypt): HashBrick biasa, badge koin Dogecoin (Ð) — <code>c7-hashbrick-h1.png</code>, <code>c12-hashbrick-h2-dual.png</code>, <code>c8-hashbrick-h3.png</code>, <code>c10-hashbrick-h4.png</code>, <code>c13-hashbrick-h4-dual.png</code>, <code>c11-hashbrick-h5-hydro.png</code>, <code>c14-hashbrick-h5-hydro-dual.png</code>.</li>
+<li><strong>ASIC BTC</strong> (SHA-256): HashBrick PRO, badge koin Bitcoin (₿), trim emas, nameplate PRO — <code>c25-hashbrick-h1-pro.png</code>, <code>c26-hashbrick-h2-dual-pro.png</code>, <code>c27-hashbrick-h3-pro.png</code>, <code>c28-hashbrick-h4-pro.png</code>, <code>c29-hashbrick-h4-dual-pro.png</code>, <code>c30-hashbrick-h5-hydro-pro.png</code>, <code>c31-hashbrick-h5-hydro-dual-pro.png</code>.</li>
+</ol>
 <h2>Genesis dan chain</h2>
 <ul>
 <li><strong>Chain per pemain.</strong> Chain tiap pemain mulai dari <strong>Block #0</strong>.</li>
@@ -80,36 +101,135 @@
 <li>Block time <strong>5 menit</strong> untuk semua koin.</li>
 <li>Waktu <strong>1:1 nyata</strong>.</li>
 </ul>
-<h2>Solo</h2>
+<h2>Pool dan solo</h2>
 <ul>
-<li>Peluang dasar menyelesaikan 1 block: <strong>48%</strong>.</li>
-<li>Peluangnya naik kalau hashrate naik. Kurvanya belum ditentukan.</li>
-<li>Kalau gagal: <strong>Block expired</strong>. Tidak ada reward, tapi listrik dan wear tetap terpakai.</li>
+<li>Default pemula: pool fiktif <strong>Tidepool PPS</strong>, fee <strong>3%</strong>. Dibayar tiap block.</li>
+<li>Peluang dasar solo menyelesaikan 1 block: <strong>48%</strong>.</li>
+<li>Peluangnya naik kalau hashrate naik, rumus: <strong>48% + 12% × log(hash/hash_laptop)/log(480)</strong>, maksimal <strong>60%</strong>.</li>
+<li>Kalau berhasil: dapat <strong>2× share</strong>, tanpa fee.</li>
+<li>Kalau gagal: <strong>Block expired</strong>. Tidak ada reward, tapi <strong>Token</strong> dan wear tetap terpakai.</li>
 </ul>
 <h2>Reward dan halving</h2>
 <ul>
-<li>Reward per block ikut jadwal sejarah.</li>
+<li>Reward per block ikut jadwal sejarah, dengan <strong>floor di hari ke-120</strong> (akhir era 4). Tidak ada potongan lagi setelah itu.</li>
 <li>Event <strong>halving tiap 30 hari</strong> (8.640 block).</li>
-<li><strong>BTC:</strong> 50 → 25 → 12,5 → 6,25 → 3,125.</li>
-<li><strong>ETC:</strong> mulai 5, turun 20% tiap era (Fifthening).</li>
-<li><strong>XMR:</strong> turun halus sampai tail 0,6.</li>
+<li><strong>BTC:</strong> 50 → 25 → 12,5 → 6,25 → <strong>3,125 (floor)</strong>. Tidak ada halving setelah yang ke-4.</li>
+<li><strong>ETC:</strong> 5 → 4 → 3,2 → 2,56 → <strong>2,048 (floor)</strong>. Turun 20% tiap era (Fifthening), lalu berhenti.</li>
+<li><strong>XMR:</strong> mulai <strong>9,6</strong>, turun halus <strong>×0,5 tiap 30 hari</strong>, sampai floor <strong>0,6</strong>. Rumus per block: max(0,6 ; 9,6 × 0,5^(hari/30)).</li>
+<li><strong>DOGE:</strong> <strong>PLACEHOLDER</strong> (pending Chill). DOGE bisa di-mining lewat HashBrick jalur biasa (Scrypt) dan juga koin pasar. Jadwal reward, floor, dan apakah ikut era 30 hari / floor hari ke-120 <strong>belum dikunci</strong>. Angka BTC, ETC, dan XMR di atas tidak berubah.</li>
 </ul>
 <h2>Ekonomi</h2>
 <ul>
-<li>Dibuat simple dan ditala untuk game, tidak hiper-realistis.</li>
+<li><strong>Opsi C</strong> dikunci. Tiap rig dapat bagian hashrate dari reward block jaringan virtual. Koin dijual di harga pasar simulasi.</li>
+<li>Server nyetel kesulitan dari <strong>rata-rata harga 7 hari</strong>. Hasil <strong>USD per hash turun 25% tiap era</strong> di semua koin (1 → 0,75 → 0,56 → 0,42 → 0,32 floor), supaya jalur BTC, XMR, dan ETC tetap seimbang.</li>
+<li>Jaringan virtual di harga dasar: <strong>BTC 1,50 EH/s · ETC 240 MH/s · XMR 23,0 MH/s</strong>.</li>
+<li>Hashrate <strong>Tidebook</strong> (laptop starter): <strong>BTC 250 GH/s · XMR 3 kH/s · ETC 4 MH/s</strong>.</li>
+<li>Laptop di harga dasar: <strong>~$6/jam kotor</strong>, <strong>~$3,8/jam bersih</strong> (<strong>~$92/hari</strong>) setelah fee pool dan biaya Token.</li>
+<li><strong>1 Token = $1</strong> in-game.</li>
+<li>Hashrate dan harga salinan pertama per kelas energi:</li>
+</ul>
+<table>
+<thead><tr><th>Tier</th><th>Token/jam</th><th>×hasil</th><th>BTC</th><th>XMR</th><th>ETC</th><th>Harga</th></tr></thead>
+<tbody>
+<tr><td>Laptop starter</td><td>2</td><td>1</td><td>250 GH/s</td><td>3 kH/s</td><td>4 MH/s</td><td>$0</td></tr>
+<tr><td>Laptop upgrade</td><td>3</td><td>2</td><td>500 GH/s</td><td>6 kH/s</td><td>8 MH/s</td><td>$5</td></tr>
+<tr><td>Rig CPU</td><td>6</td><td>5</td><td>1,25 TH/s</td><td>15 kH/s</td><td>20 MH/s</td><td>$60</td></tr>
+<tr><td>Rig GPU</td><td>15</td><td>15</td><td>3,75 TH/s</td><td>45 kH/s</td><td>60 MH/s</td><td>$2.500</td></tr>
+<tr><td>ASIC kecil</td><td>40</td><td>48</td><td>12 TH/s</td><td>144 kH/s</td><td>192 MH/s</td><td>$18.000</td></tr>
+<tr><td>ASIC besar</td><td>80</td><td>112</td><td>28 TH/s</td><td>336 kH/s</td><td>448 MH/s</td><td>$90.000</td></tr>
+<tr><td>Rak industri</td><td>300</td><td>480</td><td>120 TH/s</td><td>1,44 MH/s</td><td>1,92 GH/s</td><td>$500.000</td></tr>
+</tbody>
+</table>
+<p>Label tier mengikuti kelas energi. Tiap jalur pakai mesinnya sendiri di kelas itu.</p>
+<p><strong>DOGE — PLACEHOLDER (pending Chill).</strong> HashBrick biasa menambang DOGE, tapi DOGE belum masuk tabel kelas energi, hashrate jaringan virtual, atau rumus USD/hash di atas. Angka di tabel dan jaringan virtual tidak diubah. Hashrate placeholder di catalog iso-live (HashBrick biasa) juga belum dituning.</p>
+<h2>Slot dan lokasi</h2>
+<ul>
+<li>Default <strong>1 slot</strong> (gratis). Maksimal <strong>100 slot</strong>. Pemain harus expand slot dulu sebelum beli hardware tambahan.</li>
+<li>Buka lokasi naik <strong>2,3×</strong>:</li>
+</ul>
+<table>
+<thead><tr><th>Lokasi</th><th>Slot</th><th>Buka lokasi</th></tr></thead>
+<tbody>
+<tr><td>Home</td><td>1–3</td><td>gratis</td></tr>
+<tr><td>Garage</td><td>4–10</td><td>$5.000</td></tr>
+<tr><td>Warehouse</td><td>11–30</td><td>$11.500</td></tr>
+<tr><td>Industrial Farm</td><td>31–60</td><td>$26.450</td></tr>
+<tr><td>Giga Farm</td><td>61–100</td><td>$60.835</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Harga slot naik <strong>2,3× setiap 6 slot</strong>: harga(n) = $15 × 2,3^((n−2)/6). Slot 1 gratis. Slot 2 <strong>$15</strong>, slot 30 <strong>~$731</strong>, slot 60 <strong>~$47.075</strong>, slot 100 <strong>$12.142.625</strong>.</li>
+<li>Hardware dikunci per lokasi: Home laptop/CPU, Garage GPU, Warehouse ASIC kecil, Industrial Farm ASIC besar, Giga Farm rak industri.</li>
+<li>Target sim: isi 100 slot sekitar <strong>4 bulan</strong> buat pemain aktif (check-in 3–6×/hari), sekitar <strong>10 bulan</strong> kalau buka 1×/hari.</li>
 </ul>
 <h2>Pasar</h2>
 <ul>
-<li>10 koin: <strong>BTC ETH BNB XRP SOL TRX HYPE ZEC XMR ETC</strong>.</li>
-<li>Harga, volume, dan order book real-time dari Binance (XMR dari Kraken).</li>
-<li>Jual hasil mining → USD in-game.</li>
+<li>Harga <strong>disimulasi</strong>, bukan harga live. Urutan mengikuti market-cap nyata. Tidak ada stablecoin. Harga selalu balik ke harga dasar (mean reversion).</li>
+<li><strong>DOGE</strong> di pasar adalah koin yang sama yang bisa di-mining lewat HashBrick biasa (keputusan Chill 2 Des 2026).</li>
+<li>10 koin, harga dasar, dan gerak harian (volatilitas baseline, tanpa event):</li>
 </ul>
-<h2>Listrik, suhu, hardware</h2>
+<table>
+<thead><tr><th>Rank</th><th>Koin</th><th>Harga dasar</th><th>Gerak harian</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>BTC</td><td>$60.000</td><td>1,5%</td></tr>
+<tr><td>2</td><td>ETH</td><td>$1.700</td><td>2%</td></tr>
+<tr><td>3</td><td>BNB</td><td>$550</td><td>2,5%</td></tr>
+<tr><td>4</td><td>XRP</td><td>$1</td><td>3%</td></tr>
+<tr><td>5</td><td>SOL</td><td>$75</td><td>3,5%</td></tr>
+<tr><td>6</td><td>HYPE</td><td>$70</td><td>5%</td></tr>
+<tr><td>7</td><td>ZEC</td><td>$850</td><td>5%</td></tr>
+<tr><td>8</td><td>DOGE</td><td>$0,06</td><td>5,5%</td></tr>
+<tr><td>9</td><td>XMR</td><td>$400</td><td>6%</td></tr>
+<tr><td>10</td><td>ETC</td><td>$6</td><td>7%</td></tr>
+</tbody>
+</table>
 <ul>
-<li>Listrik prabayar <strong>kWh</strong>, hitungannya simple.</li>
-<li>Rig tetap jalan waktu game ditutup, sampai kWh habis.</li>
+<li>Event acak (dikunci):</li>
+</ul>
+<table>
+<thead><tr><th>Event</th><th>Efek</th><th>Peluang</th><th>Durasi</th></tr></thead>
+<tbody>
+<tr><td>FOMO</td><td>+150% s/d +200%</td><td>1× per 2–3 hari, 1 koin</td><td>naik 1–3 jam, lalu turun pelan</td></tr>
+<tr><td>Whale Pump</td><td>+100% s/d +150%</td><td>1× per hari di jam random, 1 koin</td><td>1–3 jam</td></tr>
+<tr><td>Hype Rally</td><td>+30% s/d +80%</td><td>2–3× per hari</td><td>2–6 jam</td></tr>
+<tr><td>Small Pump</td><td>+5% s/d +20%</td><td>~6× per hari</td><td>30–90 menit</td></tr>
+<tr><td>Dip</td><td>−5% s/d −20%</td><td>~6× per hari</td><td>30–90 menit</td></tr>
+<tr><td>Dump</td><td>−30% s/d −50%</td><td>2× per hari</td><td>2–6 jam</td></tr>
+<tr><td>Flash Crash</td><td>−60% s/d −80%</td><td>1× per 2–3 hari, 1 koin</td><td>jatuh 15 menit, pulih 6–12 jam</td></tr>
+<tr><td>Market Crash</td><td>semua koin −20% s/d −40%</td><td>1× per minggu</td><td>12–24 jam</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Koin rank atas dapat event besar lebih jarang dan efeknya lebih kecil: BTC/ETH sekitar <strong>×0,5</strong>, BNB/XRP/SOL sekitar <strong>×0,75</strong>. Koin di bawahnya full efek.</li>
+<li>Harga tidak pernah turun di bawah <strong>10%</strong> harga dasar. Satu koin tidak bisa kena dua event besar barengan.</li>
+<li>Tiap event muncul sebagai berita di Market waktu dimulai.</li>
+</ul>
+<h2>Token, suhu, hardware</h2>
+<ul>
+<li>Satuan energy adalah <strong>Token</strong> (menggantikan kWh). Ikon: petir biru listrik.</li>
+<li><strong>1 Token = 30 menit</strong> laptop starter. Drain per jam: laptop starter <strong>2</strong>, laptop upgrade <strong>3</strong>, rig CPU <strong>6</strong>, rig GPU <strong>15</strong>, ASIC kecil <strong>40</strong>, ASIC besar <strong>80</strong>, rak industri <strong>300</strong>.</li>
+<li>Tuning: <strong>Eco</strong> Token ×0,7 / hash ×0,8; <strong>Standard</strong> ×1; <strong>OC</strong> Token ×1,4 / hash ×1,2, panas dan wear naik.</li>
+<li>Satu tangki Token bersama per farm. Kalau kosong, semua rig berhenti dengan aman.</li>
+<li>Paket Token dijual di Store yang sama dengan hardware. Pembelian tidak boleh melebihi sisa kapasitas tangki: paket yang lebih besar cuma diisi sampai penuh, dan pemain cuma bayar yang masuk.</li>
+<li>Token tetap kepake waktu game ditutup, dan dihitung ulang pas pemain balik. Tidak ada cara buat bekuin Token.</li>
+<li>Bonus 24 Token cuma sekali per akun.</li>
+<li>Server yang ngitung Token. Client cuma nampilin angkanya; ganti jam di perangkat tidak berpengaruh.</li>
+<li>Kapasitas tangki per lokasi, cukup buat farm penuh jalan sekitar <strong>12 jam</strong>:</li>
+</ul>
+<table>
+<thead><tr><th>Tangki</th><th>Kapasitas</th><th>Harga</th></tr></thead>
+<tbody>
+<tr><td>Starter</td><td>24</td><td>gratis</td></tr>
+<tr><td>Home+</td><td>36</td><td>$3</td></tr>
+<tr><td>Home penuh</td><td>240</td><td>$80</td></tr>
+<tr><td>Garage</td><td>1.800</td><td>$2.000</td></tr>
+<tr><td>Warehouse</td><td>15.000</td><td>$25.000</td></tr>
+<tr><td>Industrial Farm</td><td>60.000</td><td>$120.000</td></tr>
+<tr><td>Giga Farm</td><td>360.000</td><td>$1.000.000</td></tr>
+</tbody>
+</table>
+<ul>
 <li>Ada suhu ruangan.</li>
-<li>Tuning per hardware.</li>
 <li>Tiap miner punya umur sendiri (wear). <strong>hp 0 = Needs repair</strong>.</li>
 </ul>
 <h2>UI</h2>
@@ -120,12 +240,28 @@
 </ul>
 <h2>Anti-cheat</h2>
 <ul>
-<li>Server yang pegang semua kebenaran.</li>
+<li>Server yang pegang semua kebenaran, termasuk hitungan Token.</li>
 <li>Client cuma kirim intent.</li>
+</ul>
+<h2>Legal</h2>
+<ul>
+<li>Chill punya izin yang dibutuhkan (judul, wording cloud mining, logo ETH). Item risiko ini sudah selesai.</li>
 </ul>
 <h2>Batas keras</h2>
 <ul>
 <li>Merek hardware fiktif.</li>
 <li>Pool fiktif (<strong>Tidepool</strong>).</li>
 <li>Tidak ada nama pool atau perusahaan mining asli.</li>
-</ul></main></body></html>
+</ul>
+<h2>Revisi 1–2 Des 2026</h2>
+<p>Keputusan Chill 1–2 Des 2026. Angka dan aturan di bawah sudah masuk ke bagian terkait di atas. Desain menu UI tidak dicatat di revisi ini.</p>
+<ul>
+<li><strong>Token</strong> menggantikan kWh sebagai satuan energy. Ikon petir biru listrik. 1 Token = 30 menit laptop starter. Drain, tuning Eco/Standard/OC, tangki bersama, paket di Store, bonus 24 Token sekali per akun, dan aturan anti-exploit (server-side, kapasitas tangki, drain tetap jalan saat game ditutup) dikunci. Harga: <strong>1 Token = $1</strong>.</li>
+<li><strong>Ekonomi opsi C</strong> dikunci: share jaringan virtual, kesulitan ikut rata-rata harga 7 hari, USD/hash turun 25% tiap era. Hashrate laptop starter dan kelas di atasnya dikunci, plus harga salinan pertama hardware.</li>
+<li><strong>Floor reward</strong> di hari ke-120: BTC berhenti di 3,125, ETC di 2,048, XMR di 0,6 (awal 9,6).</li>
+<li><strong>Solo</strong>: kurva 48% → cap 60%, menang = 2× share tanpa fee. <strong>Tidepool PPS</strong> jadi default pemula (fee 3%).</li>
+<li><strong>Pasar disimulasi</strong>, bukan harga live Binance/Kraken. Patokan urutan market-cap. <strong>TRX diganti DOGE</strong>. Tidak ada koin stabil. Tabel harga dasar, event acak (termasuk FOMO dan Whale Pump), floor 10%, dan berita Market dikunci.</li>
+<li><strong>Multi-rig lewat slot</strong>: 1 slot gratis, maks 100. Buka lokasi 2,3×. Harga slot 2,3× setiap 6 slot. Hardware dikunci per lokasi. Tangki per tahap cukup 12 jam farm penuh. Target 100 slot: ~4 bulan (aktif) atau ~10 bulan (1×/hari).</li>
+<li><strong>Tile isometric final</strong> (29 miner) dan repo art: lihat <strong>Isometric tiles / Art</strong>. <strong>Reward / ekonomi DOGE</strong> masih PLACEHOLDER, pending Chill; angka opsi C, floor BTC/ETC/XMR, dan tabel pasar tidak diubah.</li>
+</ul>
+</main></body></html>

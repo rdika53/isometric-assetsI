@@ -1,0 +1,269 @@
+{
+ "loop_seconds": 8.0,
+ "sample_rate": 44100,
+ "channels": 1,
+ "note": "Seamless loops, procedural (no samples). Loudness rises with tier; P7 bus can scale by rpm.",
+ "tiles": [
+  {
+   "file": "c0-tidebook.ogg",
+   "name": "Tidebook",
+   "rms_dbfs": -32.0,
+   "peak_dbfs": -19.0,
+   "seconds": 8.0,
+   "sha8": "b7f6c69d",
+   "bytes": 73482
+  },
+  {
+   "file": "c2-tidem1.ogg",
+   "name": "TideM1",
+   "rms_dbfs": -31.0,
+   "peak_dbfs": -18.3,
+   "seconds": 8.0,
+   "sha8": "171e2f2c",
+   "bytes": 63655
+  },
+  {
+   "file": "c3-tidem2.ogg",
+   "name": "TideM2",
+   "rms_dbfs": -30.0,
+   "peak_dbfs": -18.0,
+   "seconds": 8.0,
+   "sha8": "c7fb7ed2",
+   "bytes": 62662
+  },
+  {
+   "file": "c4-tidem3.ogg",
+   "name": "TideM3",
+   "rms_dbfs": -29.0,
+   "peak_dbfs": -15.8,
+   "seconds": 8.0,
+   "sha8": "ca8870a3",
+   "bytes": 63111
+  },
+  {
+   "file": "c5-tidem4.ogg",
+   "name": "TideM4",
+   "rms_dbfs": -28.0,
+   "peak_dbfs": -14.7,
+   "seconds": 8.0,
+   "sha8": "5bb9c877",
+   "bytes": 63560
+  },
+  {
+   "file": "c18-tiderx.ogg",
+   "name": "TideRX",
+   "rms_dbfs": -27.0,
+   "peak_dbfs": -13.5,
+   "seconds": 8.0,
+   "sha8": "e8ff931c",
+   "bytes": 58486
+  },
+  {
+   "file": "c19-tidertx.ogg",
+   "name": "TideRTX",
+   "rms_dbfs": -26.0,
+   "peak_dbfs": -13.5,
+   "seconds": 8.0,
+   "sha8": "b1c071de",
+   "bytes": 63113
+  },
+  {
+   "file": "c15-gt-rig.ogg",
+   "name": "GT Rig",
+   "rms_dbfs": -24.0,
+   "peak_dbfs": -9.8,
+   "seconds": 8.0,
+   "sha8": "2bd68a49",
+   "bytes": 67853
+  },
+  {
+   "file": "c16-rx-rig.ogg",
+   "name": "RX Rig",
+   "rms_dbfs": -23.0,
+   "peak_dbfs": -10.0,
+   "seconds": 8.0,
+   "sha8": "77655614",
+   "bytes": 67360
+  },
+  {
+   "file": "c17-rtx-rig.ogg",
+   "name": "RTX Rig",
+   "rms_dbfs": -22.0,
+   "peak_dbfs": -9.2,
+   "seconds": 8.0,
+   "sha8": "5a767d7e",
+   "bytes": 64805
+  },
+  {
+   "file": "c20-tidecore.ogg",
+   "name": "TideCore",
+   "rms_dbfs": -25.0,
+   "peak_dbfs": -11.5,
+   "seconds": 8.0,
+   "sha8": "551e4532",
+   "bytes": 78772
+  },
+  {
+   "file": "c21-tidecore-x2.ogg",
+   "name": "TideCore x2",
+   "rms_dbfs": -23.5,
+   "peak_dbfs": -10.4,
+   "seconds": 8.0,
+   "sha8": "1ae7eee8",
+   "bytes": 77601
+  },
+  {
+   "file": "c22-tidecore-x3.ogg",
+   "name": "TideCore x3",
+   "rms_dbfs": -22.6,
+   "peak_dbfs": -9.2,
+   "seconds": 8.0,
+   "sha8": "fe4558ab",
+   "bytes": 76518
+  },
+  {
+   "file": "c23-tidecore-x4.ogg",
+   "name": "TideCore x4",
+   "rms_dbfs": -22.0,
+   "peak_dbfs": -8.1,
+   "seconds": 8.0,
+   "sha8": "5d073ee5",
+   "bytes": 76409
+  },
+  {
+   "file": "c24-tidecore-x5.ogg",
+   "name": "TideCore x5",
+   "rms_dbfs": -21.5,
+   "peak_dbfs": -8.3,
+   "seconds": 8.0,
+   "sha8": "421cef3c",
+   "bytes": 76110
+  },
+  {
+   "file": "c7-hashbrick-h1.ogg",
+   "name": "HashBrick H1",
+   "rms_dbfs": -19.0,
+   "peak_dbfs": -6.2,
+   "seconds": 8.0,
+   "sha8": "fead1e7d",
+   "bytes": 70902
+  },
+  {
+   "file": "c25-hashbrick-h1-pro.ogg",
+   "name": "HashBrick H1 PRO",
+   "rms_dbfs": -18.5,
+   "peak_dbfs": -5.7,
+   "seconds": 8.0,
+   "sha8": "2f7eb0c8",
+   "bytes": 72383
+  },
+  {
+   "file": "c12-hashbrick-h2-dual.ogg",
+   "name": "HashBrick H2 Dual",
+   "rms_dbfs": -17.5,
+   "peak_dbfs": -4.0,
+   "seconds": 8.0,
+   "sha8": "53a8621e",
+   "bytes": 70473
+  },
+  {
+   "file": "c26-hashbrick-h2-dual-pro.ogg",
+   "name": "HashBrick H2 Dual PRO",
+   "rms_dbfs": -17.0,
+   "peak_dbfs": -3.7,
+   "seconds": 8.0,
+   "sha8": "480eacf5",
+   "bytes": 73282
+  },
+  {
+   "file": "c8-hashbrick-h3.ogg",
+   "name": "HashBrick H3",
+   "rms_dbfs": -19.0,
+   "peak_dbfs": -5.4,
+   "seconds": 8.0,
+   "sha8": "28d44bc2",
+   "bytes": 73447
+  },
+  {
+   "file": "c27-hashbrick-h3-pro.ogg",
+   "name": "HashBrick H3 PRO",
+   "rms_dbfs": -18.5,
+   "peak_dbfs": -5.4,
+   "seconds": 8.0,
+   "sha8": "95ab3ef3",
+   "bytes": 74328
+  },
+  {
+   "file": "c10-hashbrick-h4.ogg",
+   "name": "HashBrick H4",
+   "rms_dbfs": -18.4,
+   "peak_dbfs": -5.5,
+   "seconds": 8.0,
+   "sha8": "ebf0664e",
+   "bytes": 74187
+  },
+  {
+   "file": "c28-hashbrick-h4-pro.ogg",
+   "name": "HashBrick H4 PRO",
+   "rms_dbfs": -17.9,
+   "peak_dbfs": -4.4,
+   "seconds": 8.0,
+   "sha8": "dc1bd2ba",
+   "bytes": 75038
+  },
+  {
+   "file": "c13-hashbrick-h4-dual.ogg",
+   "name": "HashBrick H4 Dual",
+   "rms_dbfs": -16.9,
+   "peak_dbfs": -3.9,
+   "seconds": 8.0,
+   "sha8": "39a1b5da",
+   "bytes": 73884
+  },
+  {
+   "file": "c29-hashbrick-h4-dual-pro.ogg",
+   "name": "HashBrick H4 Dual PRO",
+   "rms_dbfs": -16.4,
+   "peak_dbfs": -3.2,
+   "seconds": 8.0,
+   "sha8": "c4f6bf2f",
+   "bytes": 75106
+  },
+  {
+   "file": "c11-hashbrick-h5-hydro.ogg",
+   "name": "HashBrick H5 Hydro",
+   "rms_dbfs": -20.9,
+   "peak_dbfs": -8.3,
+   "seconds": 8.0,
+   "sha8": "08dccccc",
+   "bytes": 66871
+  },
+  {
+   "file": "c30-hashbrick-h5-hydro-pro.ogg",
+   "name": "HashBrick H5 Hydro PRO",
+   "rms_dbfs": -20.4,
+   "peak_dbfs": -7.5,
+   "seconds": 8.0,
+   "sha8": "f8bd1766",
+   "bytes": 67775
+  },
+  {
+   "file": "c14-hashbrick-h5-hydro-dual.ogg",
+   "name": "HashBrick H5 Hydro Dual",
+   "rms_dbfs": -19.4,
+   "peak_dbfs": -6.6,
+   "seconds": 8.0,
+   "sha8": "2d75df9c",
+   "bytes": 67367
+  },
+  {
+   "file": "c31-hashbrick-h5-hydro-dual-pro.ogg",
+   "name": "HashBrick H5 Hydro Dual PRO",
+   "rms_dbfs": -18.9,
+   "peak_dbfs": -5.5,
+   "seconds": 8.0,
+   "sha8": "e7b8ec5e",
+   "bytes": 67593
+  }
+ ]
+}

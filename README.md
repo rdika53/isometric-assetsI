@@ -69,3 +69,11 @@ Internal art ids (c0, c2–c5, c7, c8, c10–c31) are unchanged. TideCore Dual w
 ## Notes
 - `catalog.mjs` is the iso-live catalog only. Live `server/src/catalog.mjs` is not in this repo and was not changed.
 - Some hashrates are placeholders (regular HashBrick DOGE GH/s, TideCore x3–x5, DOGE pool/tuning constants). See comments in `source/catalog.mjs`.
+
+## Sounds (2026-12-02, Dika)
+- `tiles-final/<tile>.ogg` — 29 seamless 8 s mono loops (44.1 kHz Vorbis), same basename as each PNG. Procedural (no samples): fan blade-pass tones + airflow, coil whine, 100 Hz PSU hum, pump + bubbles on AIO/Hydro.
+- `tiles-final/sounds.json` — file, name, RMS/peak dBFS, sha8. Loudness rises with tier (Tidebook −32 dBFS RMS → HashBrick Dual PRO −16.4). Hydro is quieter than air-cooled.
+- Generator: `generator/sound_tiles.py` (seeded, reproducible).
+
+
+Download everything (tiles, sounds, previews): `aset-isometric+sound.zip`.
