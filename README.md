@@ -8,7 +8,7 @@ This repository is the final art and catalog drop for the 29 miner tiles (c0–c
 - v36 canvas, 30° isometric, transparent crop **720×646 @2x**
 - TideCore GIFs: 40 frames, 16 fps (2.5 s loop), under 1 MB
 - Hardware brands are fictional (Tidebook, TideM, TideCore, HashBrick, VOLTA, VoltBox, FrostPeak, Glacier, Breeze, Tidepool)
-- Coin badges on HashBrick tiles: Dogecoin Ð (regular / DOGE) and Bitcoin ₿ (PRO / BTC)
+- HashBrick tiles carry no coin logos (removed 2026-12-05). PRO line: embossed "PRO" (H3 style) below HASHBRICK; H3 / H3 PRO top box aligned with the top plate. Generator: `generator/iso-art-1205.js`
 
 ## Tier list (display names)
 1. **Tidebook** — multi-algo starter (SHA-256 / RandomX / Etchash)
